@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bruno Aguiar</title>
-<meta name="claude:search" content="Site pessoal de um psicólogo e escritor, com textos curtos sobre relacionamentos, uma área de livros com trechos, vídeos e músicas. Visual escuro com dourado e fotos de uma sala com poltrona de couro. Parecido com um site de autor ou blog literário.">
+<meta name="claude:search" content="Site pessoal de um psicólogo e escritor, com textos curtos sobre relacionamentos, uma área de livros com trechos, uma galeria de pinturas, vídeos e músicas. Visual escuro com dourado e fotos de uma sala com poltrona de couro. Parecido com um site de autor ou blog literário.">
 <meta name="description" content="Bruno Aguiar, psicólogo. Textos sobre casamento, desejo, ciúme, separação e recomeço, livros, vídeos e músicas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600&display=swap">
@@ -33,7 +33,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 </style>
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio">Bruno Aguiar</a>
-<nav><a href="#escritos">Escritos</a><a href="#livros">Livros</a><a href="#videos">Vídeos e músicas</a><a href="#sobre">Sobre</a></nav>
+<nav><a href="#escritos">Escritos</a><a href="#livros">Livros</a><a href="#pinturas">Pinturas</a><a href="#videos">Vídeos e músicas</a><a href="#sobre">Sobre</a></nav>
 </div></header>
 
 <style>
@@ -109,6 +109,18 @@ button.btn{border:0;cursor:pointer;font-family:Montserrat,sans-serif}
 </div></section>
 
 <style>
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px;align-items:start}
+.gal figure{margin:0}
+.gal img{width:100%;height:auto;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.gal figcaption{margin-top:12px;font-size:14px;color:var(--mute)}
+.gal figcaption b{display:block;font-family:Lora,serif;font-weight:500;font-size:18px;color:var(--ink)}
+</style>
+<section class="sec" id="pinturas"><div class="wrap">
+<div class="head"><div><h2>Pinturas</h2><p>Pinto com espátula e tinta, por associação livre. Cada tela nasce de um relato, de uma história, de uma narrativa. Juntas, elas tentam mostrar um pouco da alma humana, nesse lugar que fica entre o consultório e as histórias da vida.</p></div></div>
+<div class="gal" id="gal"></div>
+</div></section>
+
+<style>
 .media{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
 .card{padding:30px;border:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;gap:14px}
 .card h3{font-size:26px}
@@ -164,6 +176,8 @@ const textos=[
 ];
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById('lista').innerHTML=textos.map(x=>`<article class="txt"><h3>${esc(x.t)}</h3>${(x.p||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${x.l?`<ul>${x.l.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}</article>`).join('');
+const obras=[["obra1.jpg",1200,1200],["obra2.jpg",650,955],["obra3.jpg",984,984],["obra4.jpg",984,984],["obra5.jpg",670,990],["obra6.jpg",984,984]];
+document.getElementById('gal').innerHTML=obras.map(o=>`<figure><img src="${o[0]}" width="${o[1]}" height="${o[2]}" loading="lazy" alt="Pintura de Bruno Aguiar"><figcaption><b>Sem título</b>Tinta sobre tela, espátula · em finalização</figcaption></figure>`).join('');
 const f=document.getElementById('f'),ok=document.getElementById('ok');
 f.addEventListener('submit',e=>{e.preventDefault();ok.textContent='Este formulário ainda é de demonstração: ele será ligado ao serviço de e-mail quando o site for publicado.';});
 }
