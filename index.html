@@ -113,10 +113,13 @@ button.btn{border:0;cursor:pointer;font-family:Montserrat,sans-serif}
 .gal figure{margin:0}
 .gal img{width:100%;height:auto;display:block;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .gal figcaption{margin-top:12px;font-size:14px;color:var(--mute)}
+.poema{margin:18px 0 0;padding-left:16px;border-left:2px solid var(--gold);font-family:Lora,serif;font-style:italic;font-size:17px;line-height:1.7}
+.poema p{margin:0 0 14px}
+.orig{margin:16px 0 0;font-size:13px;color:var(--gold)}
 .gal figcaption b{display:block;font-family:Lora,serif;font-weight:500;font-size:18px;color:var(--ink)}
 </style>
 <section class="sec" id="pinturas"><div class="wrap">
-<div class="head"><div><h2>Pinturas</h2><p>Pinto com espátula e tinta, por associação livre. Cada tela nasce de um relato, de uma história, de uma narrativa. Juntas, elas tentam mostrar um pouco da alma humana, nesse lugar que fica entre o consultório e as histórias da vida.</p></div></div>
+<div class="head"><div><h2>Pinturas</h2><p>Pinto com espátula, por associação livre. Cada tela nasce de uma história, de uma inquietação. Juntas, elas tentam mostrar um pouco da alma humana, nesse lugar entre o consultório e a vida.</p></div></div>
 <div class="gal" id="gal"></div>
 </div></section>
 
@@ -177,7 +180,7 @@ const textos=[
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById('lista').innerHTML=textos.map(x=>`<article class="txt"><h3>${esc(x.t)}</h3>${(x.p||[]).map(p=>`<p>${esc(p)}</p>`).join('')}${x.l?`<ul>${x.l.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}</article>`).join('');
 const obras=[["obra1.jpg",1200,1200],["obra2.jpg",650,955],["obra3.jpg",984,984],["obra4.jpg",984,984],["obra5.jpg",670,990],["obra6.jpg",984,984]];
-document.getElementById('gal').innerHTML=obras.map(o=>`<figure><img src="${o[0]}" width="${o[1]}" height="${o[2]}" loading="lazy" alt="Pintura de Bruno Aguiar"><figcaption><b>Sem título</b>Tinta sobre tela, espátula · em finalização</figcaption></figure>`).join('');
+document.getElementById('gal').innerHTML=obras.map(o=>`<figure><img src="${o[0]}" width="${o[1]}" height="${o[2]}" loading="lazy" alt="Pintura de Bruno Aguiar"><figcaption><b>Sem título</b>Tinta sobre tela, espátula · em finalização</figcaption>${o[4]?`<p class="orig">${o[4]}</p>`:""}${o[3]?`<blockquote class="poema">${o[3].split("\n\n").map(e=>`<p>${e.split("\n").map(l=>l.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))).join("<br>")}</p>`).join("")}</blockquote>`:""}</figure>`).join('');
 const f=document.getElementById('f'),ok=document.getElementById('ok');
 f.addEventListener('submit',e=>{e.preventDefault();ok.textContent='Este formulário ainda é de demonstração: ele será ligado ao serviço de e-mail quando o site for publicado.';});
 }
